@@ -63,25 +63,25 @@ Fill in **Login** and leave **User ID** blank, and the connector looks the ID up
 
 ## Configuration
 
-| Field | Required | Notes |
-|---|---|---|
-| Name | yes | Name of the data source in EasyCatalog |
-| JSON-RPC URL | yes | Full endpoint, ending in `/jsonrpc`. HTTPS is enforced for remote hosts |
-| Database | yes | Odoo database name |
-| User ID | either | Numeric ID. Faster: skips the authentication call |
-| Login | either | Used to look the user ID up when User ID is blank |
-| API key / password | yes | An API key is strongly preferred over a password |
-| Model | yes | e.g. `product.product` |
-| Unique key field | yes | Must be unique across all records, e.g. `id` or `default_code` |
-| Fields | no | Comma-separated. See the warning below before leaving this empty |
-| Domain | no | Odoo domain as a JSON array, e.g. `[["active", "=", true]]` |
-| Order | no | e.g. `id asc` |
-| Context | no | JSON object, e.g. `{"lang": "nl_BE"}` |
-| Page size | no | Records per request, 1–10000. Default `500` |
-| Aliases | no | `source=target`, comma-separated |
-| Many2one fields | no | `Display value` (default), `ID`, or `JSON` |
-| Other arrays | no | `Line breaks` (default), `Comma separated`, or `JSON` |
-| Image URL fields | no | Fields holding an image **URL**. See the warning below |
+| Field              | Required | Notes                                                                   |
+| ------------------ | -------- | ----------------------------------------------------------------------- |
+| Name               | yes      | Name of the data source in EasyCatalog                                  |
+| JSON-RPC URL       | yes      | Full endpoint, ending in `/jsonrpc`. HTTPS is enforced for remote hosts |
+| Database           | yes      | Odoo database name                                                      |
+| User ID            | either   | Numeric ID. Faster: skips the authentication call                       |
+| Login              | either   | Used to look the user ID up when User ID is blank                       |
+| API key / password | yes      | An API key is strongly preferred over a password                        |
+| Model              | yes      | e.g. `product.product`                                                  |
+| Unique key field   | yes      | Must be unique across all records, e.g. `id` or `default_code`          |
+| Fields             | no       | Comma-separated. See the warning below before leaving this empty        |
+| Domain             | no       | Odoo domain as a JSON array, e.g. `[["active", "=", true]]`             |
+| Order              | no       | e.g. `id asc`                                                           |
+| Context            | no       | JSON object, e.g. `{"lang": "nl_BE"}`                                   |
+| Page size          | no       | Records per request, 1–10000. Default `500`                             |
+| Aliases            | no       | `source=target`, comma-separated                                        |
+| Many2one fields    | no       | `Display value` (default), `ID`, or `JSON`                              |
+| Other arrays       | no       | `Line breaks` (default), `Comma separated`, or `JSON`                   |
+| Image URL fields   | no       | Fields holding an image **URL**. See the warning below                  |
 
 Use the **Test** button before clicking OK. A test requests a single record, so it confirms the connection without pulling the whole catalogue.
 
@@ -89,18 +89,18 @@ Use the **Test** button before clicking OK. A test requests a single record, so 
 
 A product export keyed on the internal reference, with brand names resolved to labels:
 
-| Setting | Value |
-|---|---|
-| JSON-RPC URL | `https://odoo.example.com/jsonrpc` |
-| Database | `example-v18` |
-| User ID | `2` |
-| Model | `product.product` |
-| Unique key field | `default_code` |
-| Fields | `default_code, name, barcode, weight, product_brand_id, categ_id` |
-| Domain | `[["active", "=", true]]` |
-| Order | `id asc` |
-| Aliases | `product_brand_id=product_brand` |
-| Many2one fields | `Display value` |
+| Setting          | Value                                                             |
+| ---------------- | ----------------------------------------------------------------- |
+| JSON-RPC URL     | `https://odoo.example.com/jsonrpc`                                |
+| Database         | `example-v18`                                                     |
+| User ID          | `2`                                                               |
+| Model            | `product.product`                                                 |
+| Unique key field | `default_code`                                                    |
+| Fields           | `default_code, name, barcode, weight, product_brand_id, categ_id` |
+| Domain           | `[["active", "=", true]]`                                         |
+| Order            | `id asc`                                                          |
+| Aliases          | `product_brand_id=product_brand`                                  |
+| Many2one fields  | `Display value`                                                   |
 
 `product_brand_id` and `categ_id` arrive as readable labels rather than IDs, and `product_brand_id` is renamed to `product_brand` so an existing template keeps working.
 
@@ -118,8 +118,6 @@ A product export keyed on the internal reference, with brand names resolved to l
 
 ## Security
 
-The template in this repository contains **no URL, database, user or secret** — those are yours to enter.
-
 EasyCatalog stores the settings you enter, including the API key, in the data source configuration it creates. Do not share or publish a configured data source. Give each integration its own Odoo API key with read-only rights, so you can revoke it without touching anything else.
 
 ## Odoo version compatibility
@@ -136,3 +134,7 @@ Built by Dieter Devlaeminck. I help companies automate catalogues, price lists a
 - Background on this connector: [Odoo koppelen aan InDesign](https://www.easy-catalog.com/odoo-koppelen-aan-indesign-geautomatiseerde-catalogi-en-technische-fiches/)
 
 Questions, bugs or a model that will not cooperate? Open an issue.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Use it, change it, ship it.
