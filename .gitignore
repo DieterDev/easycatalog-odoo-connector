@@ -1,0 +1,9 @@
+# Nooit een geconfigureerde data source committen: die bevat de API key
+*.ecconfig
+*.ecdatasource
+
+# Klantspecifieke varianten horen niet in de publieke repo
+*-klant*.lua
+*-customer*.lua
+
+.DS_Store
