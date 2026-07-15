@@ -21,9 +21,45 @@ It reads through Odoo's `execute_kw` / `search_read` external API and pages auto
 - The numeric Odoo **user ID**, or the user's **login** so the connector can authenticate it
 - An **API key** (recommended) or password
 
+> **On Odoo Online the external API needs the Custom plan.** It is not available on One App Free or Standard. For Odoo.sh, on-premise and Community installations, confirm that `/jsonrpc` is reachable from outside and that the installation allows web service calls. Check this first — everything else depends on it.
+
 ## Installation
 
 Copy `Odoo JSON-RPC.lua` into your EasyCatalog data provider folder and restart InDesign. **Odoo JSON-RPC** then appears as a data source type.
+
+Leave the file where you registered it. EasyCatalog remembers the path, so moving or renaming the script afterwards breaks the info button on the Manage Enterprise Data Providers dialog.
+
+## Setting up Odoo access
+
+### Create an API key
+
+Odoo accepts an API key anywhere it would otherwise take a password. Use one rather than a personal password.
+
+1. Sign in as the user the integration should run as.
+2. Open **Preferences** (or **My Profile**).
+3. Go to the **Account Security** tab.
+4. Choose **New API Key**.
+5. Give it a recognisable description, for example `EasyCatalog production`.
+6. Choose **Generate Key** and copy it somewhere safe straight away.
+
+Odoo shows a generated key **once**. If you lose it, create a new one and revoke the old.
+
+### Give it the right permissions
+
+Use a dedicated integration user, for example `easycatalog-api@example.com`, and keep it narrow:
+
+- **Read** on the models and fields you request
+- Access limited to the companies whose data may be exported
+- No Write, Create or Delete unless something else needs them
+- No administrator or superuser rights
+
+The connector only ever calls `search_read`, but a leaked API key carries every right of the user it belongs to. The limits that count are the ones set in Odoo.
+
+Check while signed in as that exact user: how many records are visible, whether every requested field is readable, whether multi-company rules show the right records, and whether archived records should be included.
+
+### Find the user ID
+
+Fill in **Login** and leave **User ID** blank, and the connector looks the ID up for you. Filling in the numeric **User ID** instead saves one round trip per sync — you will find it in Odoo under Settings → Users, in the URL of the user's form view.
 
 ## Configuration
 
@@ -91,10 +127,6 @@ EasyCatalog stores the settings you enter, including the API key, in the data so
 Built and tested against **Odoo 18**'s external `/jsonrpc` API.
 
 Odoo has announced the newer JSON-2 API for Odoo 19, and plans to remove the external XML-RPC/JSON-RPC endpoints in Odoo 22 and Odoo Online 21.1. Those releases will need a JSON-2 transport; the configuration model in this connector is designed to carry over.
-
-## Documentation
-
-`docs/configuratie-en-klantvereisten.md` (Dutch) covers every configuration field in depth, explains how Odoo data types land in EasyCatalog, which Odoo user rights are needed, and includes a copy-paste checklist for onboarding a new customer.
 
 ## About
 

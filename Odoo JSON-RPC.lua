@@ -7,7 +7,7 @@
 ---------------------------------------------------------------------------------------------------------
 
 local PROVIDER_NAME = "Odoo JSON-RPC"
-local PROVIDER_VERSION = "1.0.1"
+local PROVIDER_VERSION = "1.0.0"
 local actionConfig = nil
 local configdialog = nil
 
